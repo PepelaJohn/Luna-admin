@@ -41,8 +41,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   const { user, logout } = useAuth();
   const router = useRouter();
 
-  const sidebarItems = [
-    {
+  const sidebarItems = user?.role === "super_admin" ? [{
       id: "dashboard",
       label: "Dashboard",
       icon: BarChart3,
@@ -56,19 +55,27 @@ const Sidebar: React.FC<SidebarProps> = ({
       description: "Manage partnerships",
       href: "/partners",
     },
-    {
-      id: "subscribers",
-      label: "Subscribers",
-      icon: Mail,
-      description: "Email list management",
-      href: "/subscribers",
-    },
+    // {
+    //   id: "subscribers",
+    //   label: "Subscribers",
+    //   icon: Mail,
+    //   description: "Email list management",
+    //   href: "/subscribers",
+    // },
     {
       id: "users",
       label: "Users",
       icon: Users,
       description: "User management",
       href: "/users",
+    },
+
+    {
+      id: "tasks",
+      label: "Tasks",
+      icon: LucideWorkflow,
+      description: "Task management",
+      href: "/tasks",
     },
     // ADDED: Expenditure navigation item
     {
@@ -84,15 +91,50 @@ const Sidebar: React.FC<SidebarProps> = ({
       icon: FileText,
       description: "System activity and audit trail",
       href: "/logs",
+    },]:[
+
+      {
+      id: "dashboard",
+      label: "Dashboard",
+      icon: BarChart3,
+      description: "Overview & analytics",
+      href: "/",
     },
     {
-      id: "tasks",
-      label: "Tasks",
-      icon: LucideWorkflow,
-      description: "Assigned tasks",
-      href: "/tasks",
+      id: "partners",
+      label: "Partners",
+      icon: Building2,
+      description: "Manage partnerships",
+      href: "/partners",
     },
-  ];
+    // {
+    //   id: "subscribers",
+    //   label: "Subscribers",
+    //   icon: Mail,
+    //   description: "Email list management",
+    //   href: "/subscribers",
+    // },
+    {
+      id: "users",
+      label: "Users",
+      icon: Users,
+      description: "User management",
+      href: "/users",
+    },
+    // ADDED: Expenditure navigation item
+    {
+      id: "expenditure",
+      label: "Expenditure",
+      icon: CreditCard, // Using CreditCard icon for expenditure
+      description: "Manage expenses & budgets",
+      href: "/expenditure",
+    },
+   
+
+
+    ]
+
+ 
 
   const profileMenuItems = [
     {
